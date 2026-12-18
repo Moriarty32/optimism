@@ -431,19 +431,19 @@ summary:hover .studio-plus,details[open] .studio-plus{background:var(--ink);bord
  .nx-widget .nx-chat{width:42px;height:42px}
 }
 
-:root{--gold:#ffda5f}
+:root{--audit-accent:var(--cyan)}
 .hero-stage{padding:42px 0 44px;min-height:clamp(580px,44.5vw,747px)}
 #home-title{font-size:clamp(88px,9.1vw,153px);margin-bottom:26px}
 #homepage #hero-service-title{font-size:clamp(33px,2.77vw,50px)}
 #hero-service-description{margin-top:12px;max-width:55ch;min-height:4.35em;font-size:clamp(16px,1.22vw,21px);line-height:1.45}
-.audit-hook{max-width:575px;margin-top:19px;padding:0 0 0 20px;border-left:3px solid var(--gold)}
+.audit-hook{max-width:575px;margin-top:19px;padding:0 0 0 20px;border-left:3px solid var(--audit-accent)}
 .audit-hook strong{display:block;color:white;font-size:clamp(23px,1.83vw,32px);line-height:1.18;letter-spacing:-.036em;font-weight:680}
 .audit-hook p{color:#d2e3ed;margin-top:7px;line-height:1.43;font-size:clamp(16px,1.12vw,19px);max-width:49ch}
 .home-actions{margin-top:25px;align-items:stretch}
 #homepage a.hero-service-link{color:#faffff;background:transparent;border:1px solid #6f899b;min-width:147px;gap:22px}
 #homepage a.hero-service-link:hover{background:#123a55;border-color:var(--cyan)}
-#homepage .audit-trigger,#audit-dialog .audit-submit{display:flex;justify-content:space-between;align-items:center;font-size:17px;line-height:1.25;gap:25px;background:var(--gold);font-weight:770;letter-spacing:-.02em;color:#051d2e;border-radius:8px;min-height:58px;border:0;padding:16px 24px;transition:background .22s}
-#homepage .audit-trigger:hover,#audit-dialog .audit-submit:hover{background:#ffea94}
+#homepage .audit-trigger,#audit-dialog .audit-submit{display:flex;justify-content:space-between;align-items:center;font-size:17px;line-height:1.25;gap:25px;background:var(--audit-accent);font-weight:770;letter-spacing:-.02em;color:#051d2e;border-radius:8px;min-height:58px;border:0;padding:16px 24px;transition:background .22s}
+#homepage .audit-trigger:hover,#audit-dialog .audit-submit:hover{background:#b3f3ff}
 #homepage .audit-trigger svg{transition:transform .28s}
 #homepage .audit-trigger:hover svg{transform:translateX(4px)}
 html:has(#audit-dialog[open]){overflow:hidden}
