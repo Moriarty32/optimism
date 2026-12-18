@@ -1,0 +1,57 @@
+/* Motion enriches the supplied Expertise layout without changing its visual system. */
+:root { --motion-out: cubic-bezier(.16,1,.3,1); }
+::selection { color: #061e30; background: #59dcff; }
+html { scrollbar-color: #527b91 #edf5fa; }
+input, textarea { caret-color: #00779b; }
+#homepage :is(a,button,summary) { touch-action: manipulation; }
+#homepage :is(.home-button,.studio-pill,.audit-trigger) {
+  transition: background-color .24s, color .24s, box-shadow .4s var(--motion-out);
+}
+#homepage :is(.home-button,.studio-pill,.audit-trigger):active { box-shadow: inset 0 2px 6px #041a2b26; }
+#homepage :is(.home-button,.studio-pill) .studio-arrow { transition: transform .45s var(--motion-out); }
+#homepage :is(.home-button,.studio-pill):hover .studio-arrow { transform: translate(3px,-3px); }
+.svc-scene { isolation: isolate; }
+.svc-view.is-open { z-index: 2; }
+.svc-view.is-leaving { visibility: visible; pointer-events: none; z-index: 1; animation: service-out .5s var(--motion-out) both; }
+.svc-view.is-leaving .studio-service-copy { visibility: hidden; }
+.svc-wave,.svc-wave-phone { z-index: 3; }
+.svc-top { z-index: 4; }
+.svc-wave g path,.svc-wave-phone g path { transition: none; }
+#homepage .svc-view.is-open .studio-service-copy { animation: expertise-copy .72s var(--motion-out) both; }
+#homepage .svc-view.is-open .studio-service-visual img { animation: expertise-photo 1s var(--motion-out) both; }
+#homepage .svc-view.is-open .studio-service-copy .studio-pill { animation: expertise-action .7s .08s var(--motion-out) both; }
+.svc-meter:after { transition-timing-function: var(--motion-out); transition-duration: .75s; }
+.svc-mark { transition: transform .45s var(--motion-out),color .25s; }
+#homepage .svc-item[aria-selected=true] .svc-mark { transform: translateY(-2px); }
+#homepage .studio-case-media>img { transition: transform 1.1s var(--motion-out); }
+#homepage .studio-case-media:hover>img { transform: scale(1.035); }
+#prism { will-change: auto; }
+.prism-enter { animation: prism-enter 1.65s var(--motion-out) both; }
+#audit-dialog,.nx-layer { box-shadow: 0 30px 90px #00132340; }
+#audit-dialog::backdrop,.nx-layer::backdrop { backdrop-filter: blur(7px); }
+#audit-dialog[open],.nx-layer[open] { animation: dialog-enter .42s var(--motion-out) both; }
+#audit-dialog[open]::backdrop,.nx-layer[open]::backdrop { animation: backdrop-enter .3s ease-out both; }
+.home-field :is(input,textarea) { transition: border-color .2s,box-shadow .3s; }
+.home-field :is(input,textarea):focus { border-color: #00779b; box-shadow: 0 0 0 3px #59dcff26; }
+.home-field [aria-invalid=true] { border-color: #ad3b33; }
+.premium-skip { position:fixed;left:20px;top:-100px;z-index:200;background:#59dcff;color:#061e30;padding:12px 20px;border-radius:8px;font-weight:700; }
+.premium-skip:focus { top:12px; }
+@keyframes expertise-copy { from { opacity:.25; transform:translateY(15px); clip-path:inset(0 0 7%); } to { opacity:1;transform:none;clip-path:inset(0); } }
+@keyframes expertise-photo { from { opacity:.35;transform:scale(1.055); } to { opacity:1;transform:scale(1); } }
+@keyframes expertise-action { from { opacity:.5;transform:translateY(5px); } to {opacity:1;transform:none;} }
+@keyframes service-out { from {opacity:1;} to {opacity:0;} }
+@keyframes prism-enter { from { opacity:.15;filter:blur(8px); } to { opacity:1;filter:blur(0); } }
+@keyframes dialog-enter { from { opacity:0;transform:translateY(14px) scale(.98); } to {opacity:1;transform:none;} }
+@keyframes backdrop-enter { from {opacity:0;} to {opacity:1;} }
+@media (max-width:760px) {
+  #homepage .svc-item { min-height:44px; }
+  #homepage .svc-view.is-open .studio-service-copy { animation-duration:.55s; }
+  #homepage .svc-view.is-open .studio-service-visual img { animation-duration:.75s; }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto!important; }
+  *,*::before,*::after { animation:none!important;transition:none!important; }
+  #prism { transform:translate(-50%,-50%)!important; }
+  .svc-view.is-leaving { visibility:hidden; }
+  #homepage .studio-case-media:hover>img { transform:none; }
+}
